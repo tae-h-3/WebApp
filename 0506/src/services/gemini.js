@@ -3,8 +3,12 @@
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-// ⚠️ 본인의 Gemini API 키로 교체하세요
-const GEMINI_API_KEY = "AIzaSyBstJxGL3vdYkS0M5fr18DaF60zMuTB2EU";
+// API 키는 코드에 적지 않고 .env 파일의 VITE_GEMINI_API_KEY에서 읽어요 (.env.example 참고)
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+
+if (!GEMINI_API_KEY) {
+  console.error("VITE_GEMINI_API_KEY가 없어요. 0506/.env 파일에 키를 넣고 개발 서버를 다시 켜 주세요.");
+}
 
 const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
 
